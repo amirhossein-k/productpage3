@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ساعت هوشمند ورزشی پرو ایکس | تکنوشاپ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-glow: 43, 127, 255;
+      --accent-glow: 0, 240, 255;
+      --bg-dark: #07090e;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 50% -20%, rgba(30, 90, 220, 0.22), transparent 55%),
+        radial-gradient(circle at 15% 40%, rgba(0, 200, 255, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 70%, rgba(140, 30, 220, 0.1), transparent 45%),
+        radial-gradient(circle at 50% 120%, rgba(30, 80, 200, 0.15), transparent 50%);
+      background-attachment: fixed;
+      color: #f1f5f9;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Futuristic Grid & Ambient Noise */
+    .cyber-grid {
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+    }
+
+    /* Glassmorphism Classes */
+    .glass-nav {
+      background: rgba(8, 12, 22, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(90, 160, 255, 0.3);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    /* ══════ PRODUCT STAGE & SHOWCASE PEDESTAL ══════ */
+    .product-stage-container {
+      position: relative;
+      background: radial-gradient(circle at 50% 30%, rgba(30, 80, 180, 0.25) 0%, rgba(10, 16, 32, 0.85) 60%, rgba(5, 7, 14, 0.95) 100%);
+      border: 1px solid rgba(80, 140, 255, 0.25);
+      box-shadow: 
+        0 0 50px rgba(20, 70, 180, 0.25),
+        inset 0 0 80px rgba(10, 30, 80, 0.4),
+        inset 0 1px 2px rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+      perspective: 1000px;
+    }
+
+    /* Hologram / Cyber Ring Platform */
+    .stage-pedestal {
+      position: absolute;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%) rotateX(70deg);
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.35) 0%, rgba(30, 64, 175, 0.15) 50%, transparent 75%);
+      border: 2px solid rgba(96, 165, 250, 0.6);
+      box-shadow: 
+        0 0 35px rgba(59, 130, 246, 0.7),
+        inset 0 0 30px rgba(96, 165, 250, 0.5);
+      animation: pedestalPulse 4s ease-in-out infinite alternate;
+    }
+
+    .stage-pedestal::after {
+      content: '';
+      position: absolute;
+      inset: -18px;
+      border-radius: 50%;
+      border: 1px dashed rgba(147, 197, 253, 0.45);
+      animation: rotateRing 25s linear infinite;
+    }
+
+    .stage-pedestal::before {
+      content: '';
+      position: absolute;
+      inset: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(191, 219, 254, 0.5);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 60%);
+    }
+
+    @keyframes pedestalPulse {
+      0% { transform: translateX(-50%) rotateX(72deg) scale(0.95); opacity: 0.75; }
+      100% { transform: translateX(-50%) rotateX(72deg) scale(1.06); opacity: 1; filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.8)); }
+    }
+
+    @keyframes rotateRing {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Light Beams and Laser Grid */
+    .laser-lines {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 55%;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(56, 189, 248, 0.04) 0px,
+        rgba(56, 189, 248, 0.04) 1px,
+        transparent 1px,
+        transparent 16px
+      );
+      mask-image: linear-gradient(to top, black 20%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .stage-light-spot {
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 380px;
+      height: 280px;
+      background: radial-gradient(ellipse at center, rgba(147, 197, 253, 0.25) 0%, rgba(59, 130, 246, 0.08) 50%, transparent 80%);
+      filter: blur(35px);
+      pointer-events: none;
+    }
+
+    /* Floating Interactive Product */
+    .product-main-view {
+      position: relative;
+      z-index: 10;
+      filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 25px rgba(37, 99, 235, 0.35));
+      animation: floatWatch 5s ease-in-out infinite;
+      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes floatWatch {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(-1deg); }
+    }
+
+    /* Tech Floating Particles */
+    .sparkle-node {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #93c5fd;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #60a5fa, 0 0 20px #3b82f6;
+      animation: floatParticle 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatParticle {
+      0%, 100% { opacity: 0.2; transform: translateY(0) scale(0.8); }
+      50% { opacity: 0.9; transform: translateY(-20px) scale(1.3); }
+    }
+
+    /* Buttons & Badges */
+    .btn-gradient {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 50%, #1e40af 100%);
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-gradient:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 35px rgba(37, 99, 235, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-gradient:active {
+      transform: scale(0.98);
+    }
+
+    .btn-gradient::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 20%;
+      height: 200%;
+      background: rgba(255, 255, 255, 0.35);
+      transform: rotate(30deg);
+      transition: all 0.8s ease;
+    }
+
+    .btn-gradient:hover::after {
+      left: 140%;
+    }
+
+    .pill-badge {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Tab navigation styling */
+    .tab-btn {
+      position: relative;
+      transition: all 0.25s;
+    }
+    .tab-btn.active {
+      color: #60a5fa;
+      font-weight: 700;
+    }
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #3b82f6, #60a5fa);
+      border-radius: 99px;
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.8);
+    }
+
+    /* Thumbnail selection */
+    .thumb-btn {
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      background: rgba(15, 23, 42, 0.6);
+      transition: all 0.25s;
+    }
+    .thumb-btn:hover {
+      border-color: rgba(96, 165, 250, 0.5);
+      transform: translateY(-2px);
+    }
+    .thumb-btn.active {
+      border-color: #3b82f6;
+      box-shadow: 0 0 16px rgba(59, 130, 246, 0.5);
+    }
+
+    /* Color Swatch */
+    .color-swatch {
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .color-swatch.active {
+      transform: scale(1.22);
+      box-shadow: 0 0 0 2px #07090e, 0 0 0 4px #3b82f6, 0 0 20px rgba(59, 130, 246, 0.6);
+    }
+
+    /* Feature Specs Grid Card */
+    .spec-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.25s;
+    }
+    .spec-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(96, 165, 250, 0.3);
+      transform: translateY(-3px);
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07090e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 4px;
+      border: 2px solid #07090e;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    /* Rating Stars Glow */
+    .star-glow {
+      filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.6));
+    }
+
+    /* Accordion transitions */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0, 1, 0, 1), opacity 0.3s ease;
+      opacity: 0;
+    }
+    .accordion-item.open .accordion-content {
+      max-height: 600px;
+      opacity: 1;
+      transition: max-height 0.4s ease-in-out, opacity 0.35s ease;
+    }
+    .accordion-item.open .accordion-icon {
+      transform: rotate(180deg);
+      color: #60a5fa;
+    }
+
+    /* Toast styling */
+    #notificationToast {
+      transform: translateY(120%);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+    }
+    #notificationToast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="relative">
+
+  <!-- Background Canvas Grid -->
+  <div class="fixed inset-0 cyber-grid pointer-events-none z-0"></div>
+
+  <!-- ════════════════════ HEADER / NAV ════════════════════ -->
+  <header class="glass-nav sticky top-0 z-50 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-3">
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-400 p-[1.5px] shadow-lg shadow-blue-500/25 group-hover:shadow-blue-500/40 transition">
+            <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
+              <svg class="w-6 h-6 text-cyan-400 group-hover:scale-110 transition duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="7"></circle>
+                <polyline points="12 9 12 12 13.5 13.5"></polyline>
+                <path d="M16.51 17.35l-.35 3.83a2 2 0 0 1-2 1.82H9.83a2 2 0 0 1-2-1.82l-.35-3.83m.01-10.7l.35-3.83A2 2 0 0 1 9.83 1h4.35a2 2 0 0 1 2 1.82l.35 3.83"></path>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <span class="text-xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-l from-white via-slate-100 to-slate-400">تکنوشاپ</span>
+            <span class="block text-[10px] text-cyan-400 font-semibold tracking-widest uppercase -mt-1">PREMIUM TECH</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#" class="hover:text-cyan-400 transition">صفحه نخست</a>
+        <a href="#" class="text-blue-400 font-semibold flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-ping"></span>
+          ساعت‌های هوشمند
+        </a>
+        <a href="#" class="hover:text-cyan-400 transition">گجت‌های ورزشی</a>
+        <a href="#" class="hover:text-cyan-400 transition">لوازم جانبی</a>
+        <a href="#" class="hover:text-cyan-400 transition">تخفیف‌های ویژه</a>
+      </nav>
+
+      <!-- Search & Cart Actions -->
+      <div class="flex items-center gap-3">
+        <!-- Search Bar -->
+        <div class="hidden lg:flex items-center gap-2 bg-slate-900/80 border border-slate-700/60 rounded-xl px-3.5 py-2 w-64 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20 transition">
+          <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z" />
+          </svg>
+          <input type="text" placeholder="جستجوی مشخصات، کالا..." class="bg-transparent border-none outline-none text-xs text-slate-200 placeholder-slate-500 w-full" />
+        </div>
+
+        <!-- Wishlist -->
+        <button id="mainWishBtn" onclick="toggleMainWishlist(this)" class="p-2.5 rounded-xl bg-slate-800/60 hover:bg-slate-700/60 border border-slate-700/50 text-slate-300 hover:text-rose-400 transition">
+          <svg class="w-5 h-5 wish-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg>
+        </button>
+
+        <!-- Cart Button -->
+        <button class="relative p-2.5 rounded-xl bg-gradient-to-r from-blue-600/20 to-cyan-500/20 hover:from-blue-600/30 hover:to-cyan-500/30 border border-blue-500/30 text-white transition flex items-center gap-2">
+          <svg class="w-5 h-5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="text-xs font-bold hidden sm:inline">سبد خرید</span>
+          <span id="cartCountBadge" class="w-5 h-5 rounded-full bg-blue-600 text-white text-[11px] font-bold flex items-center justify-center shadow-lg shadow-blue-600/50">۱</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ════════════════════ MAIN CONTENT CONTAINER ════════════════════ -->
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20">
+
+    <!-- Breadcrumbs -->
+    <nav class="flex items-center gap-2 text-xs text-slate-400 mb-6 overflow-x-auto whitespace-nowrap pb-1">
+      <a href="#" class="hover:text-blue-400 transition flex items-center gap-1">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        خانه
+      </a>
+      <span>/</span>
+      <a href="#" class="hover:text-blue-400 transition">کالای دیجیتال</a>
+      <span>/</span>
+      <a href="#" class="hover:text-blue-400 transition">ساعت و مچ‌بند هوشمند</a>
+      <span>/</span>
+      <span class="text-slate-200 font-medium">ساعت هوشمند ورزشی پرو ایکس مدل تیتانیوم ۲۰۲۵</span>
+    </nav>
+
+    <!-- ══════════ SECTION 1: HERO PRODUCT OVERVIEW ══════════ -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+      
+      <!-- ── LEFT/TOP: DEDICATED PRODUCT STAGE (BACKGROUND & SHOWCASE) ── -->
+      <div class="lg:col-span-6 flex flex-col gap-4">
+        
+        <!-- THE SHOWCASE STAGE -->
+        <div id="productStage" class="product-stage-container rounded-3xl h-[420px] sm:h-[480px] flex items-center justify-center p-6 select-none">
+          
+          <!-- Cyber Ambient Background Effects -->
+          <div class="stage-light-spot" id="stageLight"></div>
+          <div class="laser-lines"></div>
+          
+          <!-- Ambient Dynamic Particles -->
+          <span class="sparkle-node" style="top:20%; left:25%; animation-delay: 0s;"></span>
+          <span class="sparkle-node" style="top:60%; left:18%; animation-delay: 1.2s; background:#38bdf8;"></span>
+          <span class="sparkle-node" style="top:25%; right:22%; animation-delay: 2.1s;"></span>
+          <span class="sparkle-node" style="top:70%; right:20%; animation-delay: 0.7s; background:#818cf8;"></span>
+
+          <!-- Badges on Stage -->
+          <div class="absolute top-4 right-4 z-20 flex flex-col gap-2">
+            <span class="px-3 py-1 text-xs font-black tracking-wider bg-gradient-to-r from-red-600 to-rose-600 text-white rounded-lg shadow-lg shadow-rose-600/30 flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 animate-pulse" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.527.82-1.144 2.15-1.577 3.65a25.467 25.467 0 00-.73 3.41 6.002 6.002 0 00-3.82 4.908c-.08.64.444 1.184 1.085 1.184h10.846a1.09 1.09 0 001.086-1.184 6.002 6.002 0 00-3.82-4.908 25.465 25.465 0 00-.73-3.41c-.433-1.5-.95-2.83-1.477-3.65a3.834 3.834 0 00-.61-.7zM9 19a2 2 0 104 0H9z" clip-rule="evenodd"></path></svg>
+              تخفیف ویژه ۱۸٪
+            </span>
+            <span class="px-3 py-1 text-xs font-bold bg-slate-900/80 backdrop-blur-md border border-cyan-500/30 text-cyan-300 rounded-lg shadow-lg">
+              نسل ۴ پرو
+            </span>
+          </div>
+
+          <!-- Quick Actions on Stage (360 view, Zoom) -->
+          <div class="absolute top-4 left-4 z-20 flex items-center gap-2">
+            <button onclick="toggle360Mode()" title="مشاهده ۳۶۰ درجه" class="p-2.5 rounded-xl bg-slate-900/80 backdrop-blur-md border border-slate-700/60 text-slate-300 hover:text-white hover:border-blue-500 transition group">
+              <svg class="w-4 h-4 group-hover:rotate-180 transition duration-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </button>
+            <button onclick="zoomProductImage()" title="بزرگنمایی" class="p-2.5 rounded-xl bg-slate-900/80 backdrop-blur-md border border-slate-700/60 text-slate-300 hover:text-white hover:border-blue-500 transition">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Futuristic 3D Cyber Pedestal Base -->
+          <div id="stagePedestal" class="stage-pedestal"></div>
+
+          <!-- PRODUCT MAIN VECTOR GRAPHIC / RENDER -->
+          <div id="watchContainer" class="product-main-view flex flex-col items-center justify-center cursor-grab active:cursor-grabbing">
+            
+            <!-- Dynamic Watch SVG Representation (Ultra detailed, sharp vector styling) -->
+            <svg id="watchSvg" class="w-60 h-60 sm:w-72 sm:h-72 transition-transform duration-500 hover:scale-105" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <!-- Straps Gradients -->
+                <linearGradient id="strapGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#0f172a" />
+                  <stop id="strapColorMid" offset="50%" stop-color="#1e293b" />
+                  <stop offset="100%" stop-color="#0b0f19" />
+                </linearGradient>
+                <linearGradient id="bezelGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop id="bezelG1" offset="0%" stop-color="#64748b" />
+                  <stop id="bezelG2" offset="50%" stop-color="#334155" />
+                  <stop id="bezelG3" offset="100%" stop-color="#0f172a" />
+                </linearGradient>
+                <radialGradient id="screenGrad" cx="50%" cy="40%" r="65%">
+                  <stop offset="0%" stop-color="#0c1830" />
+                  <stop offset="70%" stop-color="#030712" />
+                  <stop offset="100%" stop-color="#020408" />
+                </radialGradient>
+                <linearGradient id="neonArc" x1="0" y1="0" x2="1" y2="1">
+                  <stop id="neonStop1" offset="0%" stop-color="#38bdf8" />
+                  <stop id="neonStop2" offset="100%" stop-color="#3b82f6" />
+                </linearGradient>
+                <filter id="glow">
+                  <feGaussianBlur stdDeviation="3.5" result="coloredBlur"/>
+                  <feMerge>
+                    <feMergeNode in="coloredBlur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Top Strap -->
+              <path d="M108 80 L112 12 C112 8 116 5 120 5 L180 5 C184 5 188 8 188 12 L192 80 Z" fill="url(#strapGrad)" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" />
+              <!-- Top Strap Grooves -->
+              <line x1="120" y1="25" x2="180" y2="25" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-linecap="round"/>
+              <line x1="122" y1="45" x2="178" y2="45" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-linecap="round"/>
+              <line x1="124" y1="65" x2="176" y2="65" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-linecap="round"/>
+
+              <!-- Bottom Strap -->
+              <path d="M108 220 L112 288 C112 292 116 295 120 295 L180 295 C184 295 188 292 188 288 L192 220 Z" fill="url(#strapGrad)" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" />
+              <!-- Bottom Strap Grooves -->
+              <line x1="124" y1="235" x2="176" y2="235" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-linecap="round"/>
+              <line x1="122" y1="255" x2="178" y2="255" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-linecap="round"/>
+              <line x1="120" y1="275" x2="180" y2="275" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-linecap="round"/>
+
+              <!-- Outer Watch Body (Case) -->
+              <rect x="70" y="70" width="160" height="160" rx="46" fill="url(#bezelGrad)" stroke="rgba(255,255,255,0.3)" stroke-width="2" />
+              
+              <!-- Digital Crown (Right button) -->
+              <rect x="230" y="105" width="9" height="32" rx="3" fill="#64748b" stroke="#334155" stroke-width="1" />
+              <line x1="233" y1="110" x2="233" y2="132" stroke="#1e293b" stroke-width="1.5" />
+              <!-- Action Button (Right bottom) -->
+              <rect x="230" y="152" width="6" height="24" rx="2" fill="#475569" />
+
+              <!-- Screen Bezel (Inner ring) -->
+              <rect x="78" y="78" width="144" height="144" rx="40" fill="#030712" stroke="#1e293b" stroke-width="2" />
+
+              <!-- AMOLED Screen Display -->
+              <rect x="82" y="82" width="136" height="136" rx="36" fill="url(#screenGrad)" />
+
+              <!-- Futuristic Display Graphics -->
+              <!-- Activity Rings -->
+              <circle cx="150" cy="150" r="54" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="7" />
+              <circle cx="150" cy="150" r="54" fill="none" stroke="url(#neonArc)" stroke-width="7" stroke-dasharray="339" stroke-dashoffset="110" stroke-linecap="round" filter="url(#glow)" />
+              
+              <circle cx="150" cy="150" r="42" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="5" />
+              <circle cx="150" cy="150" r="42" fill="none" stroke="#ec4899" stroke-width="5" stroke-dasharray="264" stroke-dashoffset="90" stroke-linecap="round" />
+
+              <!-- UI Stats inside screen -->
+              <text x="150" y="132" text-anchor="middle" fill="#94a3b8" font-size="10" font-weight="600" letter-spacing="1">MON 24</text>
+              <text id="clockText" x="150" y="158" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="800" font-family="sans-serif">10:42</text>
+              
+              <!-- Heart Rate & Battery Indicator -->
+              <g transform="translate(112, 172)">
+                <path d="M6 2 C3 0 0 3 0 6 C0 10 6 14 6 14 C6 14 12 10 12 6 C12 3 9 0 6 2 Z" fill="#ef4444" transform="scale(0.7)"/>
+                <text x="13" y="8" fill="#f87171" font-size="9" font-weight="bold">134</text>
+              </g>
+
+              <g transform="translate(162, 172)">
+                <rect x="0" y="1" width="14" height="7" rx="1.5" fill="none" stroke="#22c55e" stroke-width="1" />
+                <rect x="2" y="3" width="8" height="3" fill="#22c55e" />
+                <text x="17" y="8" fill="#4ade80" font-size="8" font-weight="bold">92%</text>
+              </g>
+
+              <!-- Screen Glass Glare Reflection -->
+              <path d="M84 94 C110 86 190 86 216 114 C205 102 140 92 84 124 Z" fill="rgba(255,255,255,0.18)" />
+            </svg>
+
+          </div>
+
+          <!-- Bottom Stage Controller Bar -->
+          <div class="absolute bottom-3 inset-x-0 flex justify-center items-center gap-3 z-20">
+            <span class="text-[11px] text-slate-400 font-medium bg-slate-900/80 px-3 py-1 rounded-full border border-slate-700/50 backdrop-blur-sm">
+              ✨ رنگ بدنه با پنل نورپردازی هوشمند همگام است
+            </span>
+          </div>
+
+        </div>
+
+        <!-- THUMBNAILS GALLERY ROW -->
+        <div class="grid grid-cols-4 gap-3">
+          <button onclick="changeView('front', this)" class="thumb-btn active rounded-2xl p-2.5 flex flex-col items-center gap-1">
+            <span class="text-xl">⌚</span>
+            <span class="text-[11px] font-semibold text-slate-300">نمای روبرو</span>
+          </button>
+          <button onclick="changeView('angled', this)" class="thumb-btn rounded-2xl p-2.5 flex flex-col items-center gap-1">
+            <span class="text-xl">📐</span>
+            <span class="text-[11px] font-semibold text-slate-300">نمای مایل</span>
+          </button>
+          <button onclick="changeView('sensor', this)" class="thumb-btn rounded-2xl p-2.5 flex flex-col items-center gap-1">
+            <span class="text-xl">🔬</span>
+            <span class="text-[11px] font-semibold text-slate-300">سنسور بیومتریک</span>
+          </button>
+          <button onclick="changeView('strap', this)" class="thumb-btn rounded-2xl p-2.5 flex flex-col items-center gap-1">
+            <span class="text-xl">🧵</span>
+            <span class="text-[11px] font-semibold text-slate-300">بند مغناطیسی</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- ── RIGHT/BOTTOM: PRODUCT ESSENTIAL INFO & BUY BOX ── -->
+      <div class="lg:col-span-6 flex flex-col gap-6">
+
+        <!-- Title & Rating Header -->
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20">برند اصلی TechPro</span>
+            <span class="text-slate-500 text-xs">•</span>
+            <span class="text-emerald-400 text-xs font-semibold flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              موجود در انبار تهران (آماده ارسال)
+            </span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight mb-3">
+            ساعت هوشمند ورزشی پرو ایکس Ultra Titanium
+            <span class="text-cyan-400 font-light block text-lg sm:text-xl mt-1">نسخه Edition 2025 با هوش مصنوعی سلامت</span>
+          </h1>
+
+          <!-- Reviews summary & code -->
+          <div class="flex flex-wrap items-center gap-4 text-xs text-slate-400 pb-4 border-b border-slate-800">
+            <div class="flex items-center gap-1 text-amber-400">
+              <span class="font-bold text-sm text-white">۴.۸</span>
+              <div class="flex text-amber-400 star-glow">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span class="text-slate-600">★</span>
+              </div>
+            </div>
+            <a href="#reviewsSection" class="hover:text-blue-400 underline decoration-dotted transition">
+              (۱۲۸ دیدگاه تخصصی خریداران)
+            </a>
+            <span class="text-slate-600">|</span>
+            <span>کد کالا: <span class="font-mono text-slate-300">TPX-9942</span></span>
+          </div>
+        </div>
+
+        <!-- Key Highlight Chips -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <div class="pill-badge p-2.5 rounded-xl flex items-center gap-2.5">
+            <div class="p-2 rounded-lg bg-blue-500/10 text-blue-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-400">شارژدهی</div>
+              <div class="text-xs font-bold text-slate-200">تا ۱۴ روز مداوم</div>
+            </div>
+          </div>
+
+          <div class="pill-badge p-2.5 rounded-xl flex items-center gap-2.5">
+            <div class="p-2 rounded-lg bg-cyan-500/10 text-cyan-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-400">ضد آب</div>
+              <div class="text-xs font-bold text-slate-200">استاندارد 5ATM / IP68</div>
+            </div>
+          </div>
+
+          <div class="pill-badge p-2.5 rounded-xl flex items-center gap-2.5 col-span-2 sm:col-span-1">
+            <div class="p-2 rounded-lg bg-indigo-500/10 text-indigo-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <div>
+              <div class="text-[10px] text-slate-400">صفحه نمایش</div>
+              <div class="text-xs font-bold text-slate-200">AMOLED 2000 Nits</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Color Customizer -->
+        <div class="glass-card p-4 sm:p-5 rounded-2xl">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold text-slate-300">انتخاب رنگ بدنه و استیج:</span>
+            <span id="selectedColorLabel" class="text-xs font-bold text-cyan-400">مشکی تیتانیوم (Midnight Pro)</span>
+          </div>
+          
+          <div class="flex items-center gap-4">
+            <!-- Midnight Black -->
+            <button onclick="setWatchColor('midnight', 'مشکی تیتانیوم (Midnight Pro)', '#1e293b', '#64748b', '#3b82f6', this)" class="color-swatch active w-9 h-9 rounded-full bg-slate-900 border-2 border-slate-600 relative flex items-center justify-center focus:outline-none" title="مشکی تیتانیوم"></button>
+            
+            <!-- Cyber Silver -->
+            <button onclick="setWatchColor('silver', 'نقره‌ای قطبی (Polar Silver)', '#94a3b8', '#e2e8f0', '#38bdf8', this)" class="color-swatch w-9 h-9 rounded-full bg-slate-300 border-2 border-slate-400 relative flex items-center justify-center focus:outline-none" title="نقره‌ای قطبی"></button>
+            
+            <!-- Deep Ocean Blue -->
+            <button onclick="setWatchColor('ocean', 'آبی اقیانوسی (Ocean Deep)', '#1e3a8a', '#3b82f6', '#06b6d4', this)" class="color-swatch w-9 h-9 rounded-full bg-blue-900 border-2 border-blue-500 relative flex items-center justify-center focus:outline-none" title="آبی اقیانوسی"></button>
+            
+            <!-- Stealth Gold / Amber -->
+            <button onclick="setWatchColor('gold', 'طلایی کهربایی (Desert Titanium)', '#78350f', '#f59e0b', '#fbbf24', this)" class="color-swatch w-9 h-9 rounded-full bg-amber-800 border-2 border-amber-500 relative flex items-center justify-center focus:outline-none" title="طلایی کهربایی"></button>
+          </div>
+        </div>
+
+        <!-- Size / Band Selection -->
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-semibold text-slate-300 whitespace-nowrap">سایز بدنه:</span>
+          <div class="flex items-center gap-2">
+            <button class="px-4 py-1.5 rounded-xl text-xs font-bold bg-blue-600/20 border border-blue-500 text-blue-300">۴۹ میلی‌متر (پیشنهادی)</button>
+            <button class="px-4 py-1.5 rounded-xl text-xs font-medium bg-slate-800/60 border border-slate-700/60 text-slate-400 hover:text-white transition">۴۵ میلی‌متر</button>
+          </div>
+        </div>
+
+        <!-- Pricing & Purchase Panel Box -->
+        <div class="glass-card p-5 rounded-2xl flex flex-col gap-4 border-blue-500/20">
+          
+          <div class="flex items-end justify-between">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-slate-400 line-through">۴,۹۸۰,۰۰۰</span>
+                <span class="bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[11px] font-extrabold px-2 py-0.5 rounded-md">۱۸٪ تخفیف</span>
+              </div>
+              <div class="flex items-baseline gap-1.5 mt-1">
+                <span class="text-3xl font-black text-white" id="finalPriceText">۴,۰۸۳,۰۰۰</span>
+                <span class="text-xs font-semibold text-cyan-400">تومان</span>
+              </div>
+            </div>
+
+            <!-- Quantity Selector -->
+            <div class="flex items-center bg-slate-900 border border-slate-700/80 rounded-xl p-1">
+              <button onclick="updateQty(1)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-200 font-bold transition">+</button>
+              <span id="qtyCount" class="w-9 text-center font-bold text-sm text-white">۱</span>
+              <button onclick="updateQty(-1)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-200 font-bold transition">-</button>
+            </div>
+          </div>
+
+          <!-- CTA Action Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-2">
+            <button onclick="addToCartAnimation()" class="sm:col-span-9 btn-gradient text-white py-3.5 px-6 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg cursor-pointer">
+              <svg class="w-5 h-5 text-cyan-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+              <span>افزودن به سبد خرید</span>
+            </button>
+            <button onclick="quickBuy()" class="sm:col-span-3 py-3.5 px-4 rounded-xl font-bold text-xs bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/40 text-cyan-300 transition flex items-center justify-center gap-1">
+              <span>خرید فوری</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+          </div>
+
+          <!-- Trust Badges Under Purchase -->
+          <div class="grid grid-cols-3 gap-2 pt-3 border-t border-slate-800/80 text-[11px] text-slate-400">
+            <div class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              <span>۱۸ ماه گارانتی طلایی</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              <span>۷ روز ضمانت بازگشت</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/></svg>
+              <span>ارسال اکسپرس رایگان</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ══════════ SECTION 2: DETAILED PRODUCT TABS & SPECIFICATIONS ══════════ -->
+    <div class="mt-16">
+      
+      <!-- Tab Headers Bar -->
+      <div class="flex items-center gap-8 border-b border-slate-800 text-sm overflow-x-auto pb-0.5">
+        <button onclick="switchTab('tab-specs', this)" class="tab-btn active pb-4 px-2 whitespace-nowrap">
+          مشخصات فنی کامل
+        </button>
+        <button onclick="switchTab('tab-features', this)" class="tab-btn pb-4 px-2 text-slate-400 hover:text-slate-200 whitespace-nowrap">
+          ویژگی‌های برجسته و سنسورها
+        </button>
+        <button onclick="switchTab('tab-reviews', this)" class="tab-btn pb-4 px-2 text-slate-400 hover:text-slate-200 whitespace-nowrap flex items-center gap-1.5">
+          <span>دیدگاه و نقد کاربران</span>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-400">۱۲۸</span>
+        </button>
+        <button onclick="switchTab('tab-faq', this)" class="tab-btn pb-4 px-2 text-slate-400 hover:text-slate-200 whitespace-nowrap">
+          پرسش‌های متداول
+        </button>
+      </div>
+
+      <!-- TAB PANELS CONTENT -->
+      <div class="mt-8">
+        
+        <!-- ── TAB 1: SPECS TABLE ── -->
+        <div id="tab-specs" class="tab-content block">
+          <div class="glass-card rounded-2xl p-6 sm:p-8">
+            <h3 class="text-lg font-bold text-white mb-6 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+              جدول مشخصات فنی پرو ایکس تیتانیوم
+            </h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              
+              <!-- Spec Row 1 -->
+              <div class="spec-item p-4 rounded-xl flex items-center justify-between">
+                <span class="text-xs text-slate-400 font-medium">نوع و رزولوشن صفحه</span>
+                <span class="text-xs font-bold text-slate-200">AMOLED 2.04 inch (480×520 px)</span>
+              </div>
+
+              <!-- Spec Row 2 -->
+              <div class="spec-item p-4 rounded-xl flex items-center justify-between">
+                <span class="text-xs text-slate-400 font-medium">جنس بدنه و شیشه</span>
+                <span class="text-xs font-bold text-slate-200">تیتانیوم گرید هوافضا + Sapphire Glass</span>
+              </div>
+
+              <!-- Spec Row 3 -->
+              <div class="spec-item p-4 rounded-xl flex items-center justify-between">
+                <span class="text-xs text-slate-400 font-medium">ظرفیت و نوع باتری</span>
+                <span class="text-xs font-bold text-slate-200">۵۲۰ میلی‌آمپر (لیتیوم پلیمری نسل جدید)</span>
+              </div>
+
+              <!-- Spec Row 4 -->
+              <div class="spec-item p-4 rounded-xl flex items-center justify-between">
+                <span class="text-xs text-slate-400 font-medium">حسگرها و سنسورها</span>
+                <span class="text-xs font-bold text-slate-200">ضربان قلب، SpO2، نوار قلب ECG، سنجش فشار و استرس</span>
+              </div>
+
+              <!-- Spec Row 5 -->
+              <div class="spec-item p-4 rounded-xl flex items-center justify-between">
+                <span class="text-xs text-slate-400 font-medium">پشتیبانی از زبان فارسی</span>
+                <span class="text-xs font-bold text-emerald-400">کامل در منو و تمامی اعلان‌ها و پیام‌ها</span>
+              </div>
+
+              <!-- Spec Row 6 -->
+              <div class="spec-item p-4 rounded-xl flex items-center justify-between">
+                <span class="text-xs text-slate-400 font-medium">قابلیت مکالمه بلوتوثی</span>
+                <span class="text-xs font-bold text-slate-200">دارد (اسپیکر HD + میکروفون مجهز به حذف نویز AI)</span>
+              </div>
+
+              <!-- Spec Row 7 -->
+              <div class="spec-item p-4 rounded-xl flex items-center justify-between">
+                <span class="text-xs text-slate-400 font-medium">مقاومت در برابر آب و گردوغبار</span>
+                <span class="text-xs font-bold text-slate-200">5ATM (مقاوم تا عمق ۵۰ متری جهت شنا)</span>
+              </div>
+
+              <!-- Spec Row 8 -->
+              <div class="spec-item p-4 rounded-xl flex items-center justify-between">
+                <span class="text-xs text-slate-400 font-medium">سازگاری سیستم‌عامل</span>
+                <span class="text-xs font-bold text-slate-200">Android 7.0 به بالا و iOS 12.0 به بالا</span>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- ── TAB 2: DETAILED FEATURES ── -->
+        <div id="tab-features" class="tab-content hidden">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <div class="glass-card p-6 rounded-2xl flex flex-col items-start">
+              <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center mb-4 text-2xl">
+                ❤️
+              </div>
+              <h4 class="text-base font-bold text-white mb-2">پایشگر پیوسته علائم حیاتی</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                سنسور نسل چهارم اپتیکال با الگوریتم هوش مصنوعی پیشرفته، تغییرات سطح اکسیژن خون و ضربان را به صورت ۲۴ ساعته ثبت و هشدارهای آنی ارسال می‌کند.
+              </p>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl flex flex-col items-start">
+              <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center mb-4 text-2xl">
+                🛰️
+              </div>
+              <h4 class="text-base font-bold text-white mb-2">مسیریاب ماهواره‌ای GPS دوبانده</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                پشتیبانی همزمان از ۵ سامانه ماهواره‌ای جهانی (GPS, GLONASS, Galileo, BeiDou, QZSS) برای ثبت دقیق‌ترین مسیرهای دویدن و کوهنوردی حتی در جنگل و برج‌ها.
+              </p>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl flex flex-col items-start">
+              <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center mb-4 text-2xl">
+                ⚡
+              </div>
+              <h4 class="text-base font-bold text-white mb-2">شارژ سریع وایرلس مغناطیسی</h4>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                تنها با ۳۰ دقیقه شارژ به ۵۰ درصد ظرفیت باتری برسید و بدون دغدغه تمام هفته از امکانات اسمارت واچ لذت ببرید.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ── TAB 3: CUSTOMER REVIEWS & RATINGS ── -->
+        <div id="tab-reviews" class="tab-content hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Rating Breakdown (Left side) -->
+            <div class="lg:col-span-4 glass-card p-6 rounded-2xl h-fit">
+              <div class="text-center pb-6 border-b border-slate-800">
+                <div class="text-5xl font-black text-white mb-1">۴.۸</div>
+                <div class="flex justify-center text-amber-400 text-lg mb-1 star-glow">
+                  ★ ★ ★ ★ ★
+                </div>
+                <div class="text-xs text-slate-400">از مجموع ۱۲۸ رای خریداران تایید شده</div>
+              </div>
+
+              <!-- Rating Progress Bars -->
+              <div class="space-y-3 mt-6 text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="w-12 text-slate-400 text-[11px]">۵ ستاره</span>
+                  <div class="flex-1 bg-slate-800 rounded-full h-2 overflow-hidden">
+                    <div class="bg-amber-400 h-full rounded-full" style="width: 85%"></div>
+                  </div>
+                  <span class="w-8 text-left text-slate-300 font-bold">۸۵٪</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-12 text-slate-400 text-[11px]">۴ ستاره</span>
+                  <div class="flex-1 bg-slate-800 rounded-full h-2 overflow-hidden">
+                    <div class="bg-amber-400 h-full rounded-full" style="width: 10%"></div>
+                  </div>
+                  <span class="w-8 text-left text-slate-300 font-bold">۱۰٪</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-12 text-slate-400 text-[11px]">۳ ستاره</span>
+                  <div class="flex-1 bg-slate-800 rounded-full h-2 overflow-hidden">
+                    <div class="bg-amber-400 h-full rounded-full" style="width: 3%"></div>
+                  </div>
+                  <span class="w-8 text-left text-slate-300 font-bold">۳٪</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-12 text-slate-400 text-[11px]">۲ ستاره</span>
+                  <div class="flex-1 bg-slate-800 rounded-full h-2 overflow-hidden">
+                    <div class="bg-amber-400 h-full rounded-full" style="width: ۱%"></div>
+                  </div>
+                  <span class="w-8 text-left text-slate-300 font-bold">۱٪</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-12 text-slate-400 text-[11px]">۱ ستاره</span>
+                  <div class="flex-1 bg-slate-800 rounded-full h-2 overflow-hidden">
+                    <div class="bg-amber-400 h-full rounded-full" style="width: ۱%"></div>
+                  </div>
+                  <span class="w-8 text-left text-slate-300 font-bold">۱٪</span>
+                </div>
+              </div>
+
+              <button onclick="openReviewModal()" class="w-full mt-6 py-2.5 rounded-xl border border-blue-500/40 text-blue-400 hover:bg-blue-500/10 font-bold text-xs transition">
+                ثبت نظر و تجربه خرید
+              </button>
+            </div>
+
+            <!-- Review Comments Feed -->
+            <div class="lg:col-span-8 flex flex-col gap-4">
+              
+              <!-- Review 1 -->
+              <div class="glass-card p-5 rounded-2xl">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center font-bold text-xs text-white">
+                      ع.ر
+                    </div>
+                    <div>
+                      <div class="text-xs font-bold text-white">علیرضا رضایی</div>
+                      <div class="text-[10px] text-emerald-400 font-medium">خریدار تایید شده • ۲ روز پیش</div>
+                    </div>
+                  </div>
+                  <div class="text-amber-400 text-xs star-glow">★★★★★</div>
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed mt-2">
+                  کیفیت ساخت تیتانیوم واقعاً حس یک کالای لوکس و بادوام رو میده. نمایشگر زیر نور مستقیم خورشید کاملاً خواناست و سرعت تاچ فوق‌العاده بالایی داره. فونت‌های فارسی هم بدون بهم ریختگی نمایش داده میشه.
+                </p>
+              </div>
+
+              <!-- Review 2 -->
+              <div class="glass-card p-5 rounded-2xl">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-purple-600 to-pink-600 flex items-center justify-center font-bold text-xs text-white">
+                      س.م
+                    </div>
+                    <div>
+                      <div class="text-xs font-bold text-white">سارا محمدی</div>
+                      <div class="text-[10px] text-emerald-400 font-medium">خریدار تایید شده • ۱ هفته پیش</div>
+                    </div>
+                  </div>
+                  <div class="text-amber-400 text-xs star-glow">★★★★★</div>
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed mt-2">
+                  برای دویدن روزانه و کوهنوردی خریدم. جی‌پی‌اس بسیار دقیقی داره و استیج و کیفیت شارژرش عالیه. باتری هم با استفاده سنگین حداقل ۱۰ روز دوام آورد.
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ── TAB 4: FAQ (ACCORDION) ── -->
+        <div id="tab-faq" class="tab-content hidden">
+          <div class="glass-card rounded-2xl p-6 space-y-3">
+            
+            <div class="accordion-item open border border-slate-800 rounded-xl p-4 bg-slate-900/40">
+              <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between text-right text-xs sm:text-sm font-bold text-slate-200">
+                <span>آیا این ساعت با گوشی‌های آیفون و سامسونگ به طور کامل همگام می‌شود؟</span>
+                <svg class="w-4 h-4 text-slate-400 accordion-icon transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div class="accordion-content">
+                <p class="text-xs text-slate-400 leading-relaxed pt-3 border-t border-slate-800/80 mt-3">
+                  بله، ساعت هوشمند پرو ایکس دارای اپلیکیشن اختصاصی سازگار با هر دو سیستم‌عامل iOS و Android بوده و تمامی نوتیفیکیشن‌ها، تماس‌ها و سنسورها بدون نقص همگام‌سازی می‌گردند.
+                </p>
+              </div>
+            </div>
+
+            <div class="accordion-item border border-slate-800 rounded-xl p-4 bg-slate-900/40">
+              <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between text-right text-xs sm:text-sm font-bold text-slate-200">
+                <span>آیا قابلیت پاسخ به تماس و مکالمه وجود دارد؟</span>
+                <svg class="w-4 h-4 text-slate-400 accordion-icon transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div class="accordion-content">
+                <p class="text-xs text-slate-400 leading-relaxed pt-3 border-t border-slate-800/80 mt-3">
+                  بله، این مدل مجهز به میکروفون ضد نویز با هوش مصنوعی و بلندگوی با کیفیت HD است که امکان برقراری و پاسخ به مکالمات بلوتوثی را مستقیماً از روی مچ دست فراهم می‌آورد.
+                </p>
+              </div>
+            </div>
+
+            <div class="accordion-item border border-slate-800 rounded-xl p-4 bg-slate-900/40">
+              <button onclick="toggleAccordion(this)" class="w-full flex items-center justify-between text-right text-xs sm:text-sm font-bold text-slate-200">
+                <span>شرایط گارانتی و خدمات پس از فروش به چه صورت است؟</span>
+                <svg class="w-4 h-4 text-slate-400 accordion-icon transition duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div class="accordion-content">
+                <p class="text-xs text-slate-400 leading-relaxed pt-3 border-t border-slate-800/80 mt-3">
+                  این کالا شامل ۱۸ ماه گارانتی شرکتی تعویض و خدمات جامع است و دارای ۷ روز مهلت تست فنی و بازگشت وجه بی‌قید و شرط می‌باشد.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ══════════ SECTION 3: RELATED PRODUCTS CAROUSEL ══════════ -->
+    <div class="mt-20">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h3 class="text-xl font-bold text-white">محصولات مکمل و لوازم جانبی</h3>
+          <p class="text-xs text-slate-400 mt-1">تجهیزاتی که در کنار ساعت پرو ایکس پیشنهاد می‌شوند</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        
+        <!-- Related Item 1 -->
+        <div class="glass-card p-4 rounded-2xl flex flex-col justify-between group">
+          <div>
+            <div class="h-40 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-center relative overflow-hidden mb-3">
+              <div class="w-20 h-20 rounded-full bg-blue-500/10 flex items-center justify-center text-3xl group-hover:scale-110 transition duration-300">🎧</div>
+            </div>
+            <h4 class="text-xs font-bold text-slate-200 line-clamp-1 mb-1">هندزفری نویز کنسلینگ Pro Pods</h4>
+            <div class="text-[11px] text-slate-400 mb-3">اتصال فوق سریع به ساعت هوشمند</div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-800">
+            <span class="text-xs font-black text-cyan-400">۱,۸۵۰,۰۰۰ تومان</span>
+            <button class="p-1.5 rounded-lg bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Related Item 2 -->
+        <div class="glass-card p-4 rounded-2xl flex flex-col justify-between group">
+          <div>
+            <div class="h-40 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-center relative overflow-hidden mb-3">
+              <div class="w-20 h-20 rounded-full bg-cyan-500/10 flex items-center justify-center text-3xl group-hover:scale-110 transition duration-300">⚡</div>
+            </div>
+            <h4 class="text-xs font-bold text-slate-200 line-clamp-1 mb-1">پایه‌شارژر مغناطیسی فست وایرلس</h4>
+            <div class="text-[11px] text-slate-400 mb-3">طراحی آلومینیوم مات رومیزی</div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-800">
+            <span class="text-xs font-black text-cyan-400">۷۹۰,۰۰۰ تومان</span>
+            <button class="p-1.5 rounded-lg bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Related Item 3 -->
+        <div class="glass-card p-4 rounded-2xl flex flex-col justify-between group">
+          <div>
+            <div class="h-40 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-center relative overflow-hidden mb-3">
+              <div class="w-20 h-20 rounded-full bg-purple-500/10 flex items-center justify-center text-3xl group-hover:scale-110 transition duration-300">🪢</div>
+            </div>
+            <h4 class="text-xs font-bold text-slate-200 line-clamp-1 mb-1">بند تریل لوپ آلپاین نارنجی</h4>
+            <div class="text-[11px] text-slate-400 mb-3">مقاوم در برابر تعریق و کشسانی</div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-800">
+            <span class="text-xs font-black text-cyan-400">۳۲۰,۰۰۰ تومان</span>
+            <button class="p-1.5 rounded-lg bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Related Item 4 -->
+        <div class="glass-card p-4 rounded-2xl flex flex-col justify-between group">
+          <div>
+            <div class="h-40 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-center relative overflow-hidden mb-3">
+              <div class="w-20 h-20 rounded-full bg-emerald-500/10 flex items-center justify-center text-3xl group-hover:scale-110 transition duration-300">🛡️</div>
+            </div>
+            <h4 class="text-xs font-bold text-slate-200 line-clamp-1 mb-1">گلس محافظ صفحه سافایر اورجینال</h4>
+            <div class="text-[11px] text-slate-400 mb-3">ضد خط و خش و ضربات شدید</div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-800">
+            <span class="text-xs font-black text-cyan-400">۱۸۰,۰۰۰ تومان</span>
+            <button class="p-1.5 rounded-lg bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ════════════════════ FOOTER ════════════════════ -->
+  <footer class="border-t border-slate-800 bg-slate-950/70 backdrop-blur-md mt-20 text-xs text-slate-400 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="text-white font-extrabold text-sm">تکنوشاپ</span>
+        <span>• تمامی حقوق مادی و معنوی محفوظ است © ۲۰۲۵</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="#" class="hover:text-cyan-400 transition">شرایط و قوانین</a>
+        <a href="#" class="hover:text-cyan-400 transition">حریم خصوصی</a>
+        <a href="#" class="hover:text-cyan-400 transition">پشتیبانی ۲۴/۷</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════════════════════ TOAST NOTIFICATION ════════════════════ -->
+  <div id="notificationToast" class="fixed bottom-6 left-6 z-50 flex items-center gap-3 bg-slate-900 border border-blue-500/50 shadow-2xl shadow-blue-500/20 text-white px-5 py-3.5 rounded-2xl">
+    <div class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+      ✓
+    </div>
+    <div>
+      <div class="text-xs font-bold" id="toastTitle">به سبد خرید اضافه شد!</div>
+      <div class="text-[11px] text-slate-400">ساعت هوشمند ورزشی پرو ایکس به سفارش شما پیوست.</div>
+    </div>
+  </div>
+
+  <!-- ════════════════════ JAVASCRIPT LOGIC ════════════════════ -->
+  <script>
+    // Tab switching logic
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.add('hidden');
+        tab.classList.remove('block');
+      });
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('active');
+        b.classList.add('text-slate-400');
+      });
+
+      document.getElementById(tabId).classList.remove('hidden');
+      document.getElementById(tabId).classList.add('block');
+      btn.classList.add('active');
+      btn.classList.remove('text-slate-400');
+    }
+
+    // Color Swatch & Background Synchronizer
+    function setWatchColor(colorName, label, strapMid, bezelG, neonColor, btn) {
+      // Update label
+      document.getElementById('selectedColorLabel').innerText = label;
+
+      // Update swatch active state
+      document.querySelectorAll('.color-swatch').forEach(sw => sw.classList.remove('active'));
+      btn.classList.add('active');
+
+      // Update SVG Gradients dynamically
+      document.getElementById('strapColorMid').setAttribute('stop-color', strapMid);
+      document.getElementById('bezelG1').setAttribute('stop-color', bezelG);
+      document.getElementById('neonStop1').setAttribute('stop-color', neonColor);
+
+      // Synchronize Stage Lighting Pedestal Glow
+      const pedestal = document.getElementById('stagePedestal');
+      const lightSpot = document.getElementById('stageLight');
+
+      if (colorName === 'midnight') {
+        pedestal.style.borderColor = 'rgba(96, 165, 250, 0.6)';
+        pedestal.style.boxShadow = '0 0 35px rgba(59, 130, 246, 0.7), inset 0 0 30px rgba(96, 165, 250, 0.5)';
+        lightSpot.style.background = 'radial-gradient(ellipse at center, rgba(147, 197, 253, 0.25) 0%, rgba(59, 130, 246, 0.08) 50%, transparent 80%)';
+      } else if (colorName === 'silver') {
+        pedestal.style.borderColor = 'rgba(226, 232, 240, 0.7)';
+        pedestal.style.boxShadow = '0 0 35px rgba(226, 232, 240, 0.6), inset 0 0 30px rgba(255, 255, 255, 0.5)';
+        lightSpot.style.background = 'radial-gradient(ellipse at center, rgba(248, 250, 252, 0.3) 0%, rgba(148, 163, 184, 0.1) 50%, transparent 80%)';
+      } else if (colorName === 'ocean') {
+        pedestal.style.borderColor = 'rgba(6, 182, 212, 0.8)';
+        pedestal.style.boxShadow = '0 0 40px rgba(6, 182, 212, 0.8), inset 0 0 30px rgba(34, 211, 238, 0.6)';
+        lightSpot.style.background = 'radial-gradient(ellipse at center, rgba(34, 211, 238, 0.3) 0%, rgba(6, 182, 212, 0.12) 50%, transparent 80%)';
+      } else if (colorName === 'gold') {
+        pedestal.style.borderColor = 'rgba(245, 158, 11, 0.7)';
+        pedestal.style.boxShadow = '0 0 35px rgba(245, 158, 11, 0.6), inset 0 0 30px rgba(251, 191, 36, 0.5)';
+        lightSpot.style.background = 'radial-gradient(ellipse at center, rgba(251, 191, 36, 0.25) 0%, rgba(217, 119, 6, 0.1) 50%, transparent 80%)';
+      }
+    }
+
+    // Quantity Counter
+    let quantity = 1;
+    const basePrice = 4083000;
+
+    function updateQty(delta) {
+      quantity = Math.max(1, quantity + delta);
+      document.getElementById('qtyCount').innerText = quantity;
+      const total = (quantity * basePrice).toLocaleString('fa-IR');
+      document.getElementById('finalPriceText').innerText = total;
+    }
+
+    // Wishlist Toggle
+    function toggleMainWishlist(btn) {
+      const icon = btn.querySelector('.wish-icon');
+      if (icon.getAttribute('fill') === 'currentColor') {
+        icon.setAttribute('fill', 'none');
+        btn.classList.remove('text-rose-500', 'border-rose-500/50');
+      } else {
+        icon.setAttribute('fill', 'currentColor');
+        btn.classList.add('text-rose-500', 'border-rose-500/50');
+      }
+    }
+
+    // Add to cart toast animation
+    function addToCartAnimation() {
+      const toast = document.getElementById('notificationToast');
+      const badge = document.getElementById('cartCountBadge');
+      
+      let count = parseInt(badge.innerText) || 0;
+      badge.innerText = count + quantity;
+
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3500);
+    }
+
+    function quickBuy() {
+      addToCartAnimation();
+      setTimeout(() => {
+        alert('در حال انتقال به درگاه پرداخت امن...');
+      }, 600);
+    }
+
+    // Thumbnail view switch
+    function changeView(view, btn) {
+      document.querySelectorAll('.thumb-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const watch = document.getElementById('watchContainer');
+      if (view === 'angled') {
+        watch.style.transform = 'perspective(600px) rotateY(-25deg) rotateX(10deg)';
+      } else if (view === 'sensor') {
+        watch.style.transform = 'perspective(600px) rotateY(180deg) scale(0.95)';
+      } else if (view === 'strap') {
+        watch.style.transform = 'perspective(600px) scale(1.18) translateY(10px)';
+      } else {
+        watch.style.transform = 'none';
+      }
+    }
+
+    // Interactive 360 toggle
+    let is360 = false;
+    function toggle360Mode() {
+      const watch = document.getElementById('watchContainer');
+      is360 = !is360;
+      if (is360) {
+        watch.style.animation = 'rotate360 8s linear infinite';
+      } else {
+        watch.style.animation = 'floatWatch 5s ease-in-out infinite';
+        watch.style.transform = 'none';
+      }
+    }
+
+    // Inject dynamic 360 keyframe
+    const styleSheet = document.createElement("style");
+    styleSheet.innerText = `
+      @keyframes rotate360 {
+        0% { transform: perspective(600px) rotateY(0deg); }
+        100% { transform: perspective(600px) rotateY(360deg); }
+      }
+    `;
+    document.head.appendChild(styleSheet);
+
+    function zoomProductImage() {
+      const svg = document.getElementById('watchSvg');
+      svg.classList.toggle('scale-125');
+    }
+
+    // Accordion Toggle
+    function toggleAccordion(button) {
+      const item = button.parentElement;
+      item.classList.toggle('open');
+    }
+
+    function openReviewModal() {
+      const review = prompt("لطفاً تجربه یا دیدگاه خود را در مورد ساعت پرو ایکس وارد فرمایید:");
+      if (review) {
+        alert("دیدگاه شما با موفقیت ثبت شد و پس از بررسی تایید خواهد گردید.");
+      }
+    }
+
+    // Live clock on watch face
+    function updateWatchClock() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const clockElement = document.getElementById('clockText');
+      if (clockElement) {
+        clockElement.textContent = `${hours}:${minutes}`;
+      }
+    }
+    setInterval(updateWatchClock, 1000);
+    updateWatchClock();
+  </script>
+</body>
+</html>
